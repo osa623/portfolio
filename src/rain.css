@@ -1,0 +1,134 @@
+/* Rain CSS*/
+
+/* ============================================
+   Cinematic Rain Scene
+   ============================================ */
+.rain-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(5, 10, 20, 0.24), rgba(8, 14, 26, 0.08) 45%, rgba(4, 8, 14, 0.3)),
+    radial-gradient(ellipse at 50% 110%, rgba(40, 90, 160, 0.24), transparent 60%),
+    radial-gradient(ellipse at 20% 0%, rgba(20, 40, 80, 0.42), transparent 55%);
+}
+.rain-ambient {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(70, 130, 220, 0.10), transparent 45%),
+    radial-gradient(circle at 25% 75%, rgba(50, 100, 200, 0.08), transparent 50%);
+  filter: blur(40px);
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes ambient-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-2%, 1%, 0) scale(1.05); }
+}
+.rain-root { position: absolute; inset: 0; transform: translateZ(0); }
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(0);
+  will-change: transform;
+}
+.rain-bg  { transform: rotate(8deg)  translateZ(0); }
+.rain-mid { transform: rotate(12deg) translateZ(0); }
+.rain-fg  { transform: rotate(15deg) translateZ(0); }
+.raindrop {
+  position: absolute;
+  top: -20vh;
+  border-radius: 999px;
+  transform: translate3d(0, 0, 0);
+  animation-name: rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  box-shadow: 0 0 10px rgba(210, 232, 255, 0.32);
+  will-change: transform, opacity;
+}
+@keyframes rain-fall {
+  0%   { transform: translate3d(0, -20vh, 0) rotate(var(--wind-jitter, 0deg)); }
+  100% { transform: translate3d(0, 120vh, 0) rotate(var(--wind-jitter, 0deg)); }
+}
+.splash-layer {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 80px;
+}
+.splash {
+  position: absolute;
+  bottom: 8px;
+  width: 14px;
+  height: 6px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(200, 225, 255, 0.55), transparent 70%);
+  opacity: 0;
+  transform: scale(var(--splash-scale, 1));
+  animation: splash-pop 600ms ease-out forwards;
+  will-change: transform, opacity;
+}
+/*
+@keyframes splash-pop {
+  0%   { opacity: 0;   transform: scale(0.2) translateY(0); }
+  30%  { opacity: 0.8; transform: scale(var(--splash-scale, 1)) translateY(-4px); }
+  100% { opacity: 0;   transform: scale(calc(var(--splash-scale, 1) * 1.6)) translateY(-10px); }
+}*/
+.rain-mist {
+  position: absolute;
+  left: -20%; right: -20%; bottom: -10%;
+  height: 45%;
+  background: radial-gradient(ellipse at 50% 100%,
+    rgba(140, 175, 220, 0.22) 0%,
+    rgba(80, 110, 160, 0.10) 35%,
+    transparent 70%);
+  filter: blur(20px);
+  animation: mist-drift 30s linear infinite;
+  will-change: transform;
+}
+.rain-mist-2 {
+  bottom: -5%;
+  height: 30%;
+  opacity: 0.6;
+  animation-duration: 45s;
+  animation-direction: reverse;
+  background: radial-gradient(ellipse at 50% 100%,
+    rgba(180, 200, 230, 0.18) 0%,
+    transparent 60%);
+}
+@keyframes mist-drift {
+  0%   { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(15%, 0, 0); }
+}
+.rain-lightning {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(200, 220, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, rgba(180, 210, 255, 0.18), transparent 50%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.rain-lightning.flash-active {
+  animation: lightning-flash 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes lightning-flash {
+  0%   { opacity: 0; }
+  6%   { opacity: 0.9; }
+  14%  { opacity: 0.3; }
+  22%  { opacity: 0.75; }
+  100% { opacity: 0; }
+}
+.rain-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.55) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .raindrop, .rain-mist, .rain-ambient { animation: none !important; }
+}
