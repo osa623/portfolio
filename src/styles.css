@@ -114,7 +114,20 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  html.dark body {
     font-weight: 300;
+  }
+  html:not(.dark) h1,
+  html:not(.dark) h2,
+  html:not(.dark) h3 {
+    font-weight: 600;
+  }
+  html:not(.dark) p,
+  html:not(.dark) a,
+  html:not(.dark) button {
+    font-weight: 400;
   }
   /* Smooth theme transitions on all relevant elements */
   body,
@@ -157,6 +170,107 @@
 }
 .dark .vignette::after {
   background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.35) 100%);
+}
+
+.light-birds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  perspective: 900px;
+}
+
+.bird {
+  --bird-size: 18px;
+  --bird-opacity: 0.38;
+  --bird-blur: 0px;
+  --bird-y: 24vh;
+  --bird-duration: 28s;
+  --bird-delay: 0s;
+  position: absolute;
+  left: -12vw;
+  top: var(--bird-y);
+  width: var(--bird-size);
+  height: calc(var(--bird-size) * 0.55);
+  opacity: var(--bird-opacity);
+  filter: blur(var(--bird-blur));
+  animation: bird-flight var(--bird-duration) linear infinite;
+  animation-delay: var(--bird-delay);
+  transform: translate3d(-10vw, 0, 0) scale(var(--bird-scale, 1));
+  will-change: transform;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  top: 35%;
+  width: 58%;
+  height: 65%;
+  border-top: 2px solid rgba(24, 24, 22, 0.82);
+  border-radius: 100% 100% 0 0;
+  transform-origin: 100% 0;
+  animation: bird-flap 0.95s ease-in-out infinite;
+}
+
+.bird::before {
+  left: 0;
+  transform: rotate(18deg);
+}
+
+.bird::after {
+  right: 0;
+  transform: scaleX(-1) rotate(18deg);
+}
+
+.bird-far {
+  --bird-size: 12px;
+  --bird-opacity: 0.22;
+  --bird-blur: 0.7px;
+  --bird-duration: 38s;
+}
+
+.bird-mid {
+  --bird-size: 17px;
+  --bird-opacity: 0.34;
+  --bird-blur: 0.25px;
+  --bird-duration: 31s;
+}
+
+.bird-near {
+  --bird-size: 24px;
+  --bird-opacity: 0.48;
+  --bird-duration: 24s;
+}
+
+.bird-1 { --bird-y: 22vh; --bird-delay: -18s; }
+.bird-2 { --bird-y: 31vh; --bird-delay: -6s; }
+.bird-3 { --bird-y: 18vh; --bird-delay: -25s; }
+.bird-4 { --bird-y: 39vh; --bird-delay: -12s; }
+.bird-5 { --bird-y: 27vh; --bird-delay: -3s; }
+.bird-6 { --bird-y: 46vh; --bird-delay: -20s; }
+
+@keyframes bird-flight {
+  0% {
+    transform: translate3d(-14vw, 0, 0) scale(var(--bird-scale, 1));
+  }
+  45% {
+    transform: translate3d(48vw, -2.8vh, 80px) scale(calc(var(--bird-scale, 1) * 1.04));
+  }
+  100% {
+    transform: translate3d(116vw, 2vh, 0) scale(var(--bird-scale, 1));
+  }
+}
+
+@keyframes bird-flap {
+  0%, 100% {
+    height: 54%;
+    top: 36%;
+  }
+  50% {
+    height: 92%;
+    top: 12%;
+  }
 }
 
 .tracking-luxe {
@@ -284,13 +398,35 @@
 
   main > section:first-of-type h1 {
     max-width: 100%;
-    font-size: clamp(3rem, 16vw, 4.75rem);
-    line-height: 0.96;
+    font-size: clamp(2.85rem, 15vw, 4.75rem);
+    line-height: 0.98;
     overflow-wrap: anywhere;
   }
 
   main > section:first-of-type p {
     max-width: min(100%, 22rem);
+    text-wrap: balance;
+  }
+
+  .light-birds {
+    opacity: 0.85;
+  }
+
+  .bird-far {
+    --bird-size: 9px;
+  }
+
+  .bird-mid {
+    --bird-size: 13px;
+  }
+
+  .bird-near {
+    --bird-size: 17px;
+  }
+
+  .bird-4,
+  .bird-6 {
+    display: none;
   }
 
   .text-nowrap {
@@ -343,7 +479,7 @@
   }
 
   .max-w-6xl h2 {
-    font-size: clamp(2.2rem, 11vw, 3rem) !important;
+    font-size: clamp(2rem, 10vw, 2.85rem) !important;
     line-height: 0.98;
     overflow-wrap: anywhere;
   }
@@ -473,5 +609,13 @@
   .max-w-6xl.mx-auto {
     padding-left: 0.875rem;
     padding-right: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird,
+  .bird::before,
+  .bird::after {
+    animation: none !important;
   }
 }

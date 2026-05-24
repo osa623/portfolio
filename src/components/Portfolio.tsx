@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
 import Lenis from "lenis";
-import { ChevronDown, ArrowUpRight, Mail, Phone, Moon, Sun, MapPin, GraduationCap, Briefcase, Code2, Quote, Award, ExternalLink, Sparkles, FileText, Volume2, VolumeX } from "lucide-react";
+import { ChevronDown, ArrowUpRight, Mail, Phone, Moon, Sun, MapPin, GraduationCap, Briefcase, Code2, Quote, FileText, Volume2, VolumeX } from "lucide-react";
 
 const Github = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -209,7 +209,7 @@ function useThemeMusic(dark: boolean, heroInView: boolean) {
   const ensureMusic = useCallback(() => {
     if (typeof window === "undefined") return null;
 
-    // @ts-ignore
+    // @ts-expect-error webkitAudioContext is present in older Safari.
     const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextConstructor) return { rainAudio: rainAudioRef.current, umbrellaAudio: umbrellaAudioRef.current };
 
@@ -245,6 +245,7 @@ function useThemeMusic(dark: boolean, heroInView: boolean) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     ensureMusic();
 
     const unlock = () => {
@@ -458,7 +459,7 @@ const SECTIONS_DATA: Omit<Section, "leftWidget">[] = [
           links: [
             {
               label: "Source Code",
-              url: "https://github.com/osanda"
+              url: "https://github.com/osa623"
             }
           ]
         },
@@ -467,7 +468,7 @@ const SECTIONS_DATA: Omit<Section, "leftWidget">[] = [
             caption: "Web App — MERN Stack, Tailwind CSS",
             description: "Developed an interactive e-commerce shopping web application allowing users to explore and purchase products using a map-based user interface.",
             techStack: ["MERN Stack", "Express.js", "React.js", "Node.js", "Tailwind CSS"],
-            links: [{ label: "Source Code", url: "https://github.com/osanda" }]
+            links: [{ label: "Source Code", url: "https://github.com/osa623" }]
           },
           {
           label: "SensGrid - Enterprise Content Management Platform",
@@ -490,7 +491,7 @@ const SECTIONS_DATA: Omit<Section, "leftWidget">[] = [
           links: [
             {
               label: "Source Code",
-              url: "https://github.com/osanda"
+              url: "https://github.com/osa623"
             }
           ]
         }
@@ -631,7 +632,7 @@ const SECTIONS_DATA: Omit<Section, "leftWidget">[] = [
       {
         label: "Turboss Automobile Platform Review",
         caption: "High-Performance Interactive Web App",
-        description: "\"Osanda developed Turboss with an outstanding focus on accessibility, modern aesthetics, and performance. The user experience is smooth and perfectly aligned with industry needs.\""
+        description: "\"he developed Turboss with an outstanding focus on accessibility, modern aesthetics, and performance. The user experience is smooth and perfectly aligned with industry needs.\""
       },
       {
         label: "Baos Wheels Community Response",
@@ -1135,6 +1136,19 @@ function TopBar({
 }
 
 /* ─── Hero ─── */
+function LightBirds() {
+  return (
+    <div className="light-birds" aria-hidden="true">
+      <span className="bird bird-far bird-1" />
+      <span className="bird bird-far bird-2" />
+      <span className="bird bird-mid bird-3" />
+      <span className="bird bird-mid bird-4" />
+      <span className="bird bird-near bird-5" />
+      <span className="bird bird-near bird-6" />
+    </div>
+  );
+}
+
 function Hero({
   dark,
   onVisibilityChange,
@@ -1177,6 +1191,7 @@ function Hero({
             <div className="absolute right-0 top-0 h-[70%] w-[60%] bg-[radial-gradient(circle_at_75%_10%,rgba(255,244,190,0.78),rgba(255,197,86,0.24)_28%,transparent_62%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,228,129,0.34)_0%,transparent_28%,rgba(255,255,255,0.22)_43%,transparent_64%)] mix-blend-screen" />
             <div className="absolute inset-0 bg-amber-100/15 mix-blend-soft-light" />
+            <LightBirds />
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/10 to-background" />
@@ -1205,7 +1220,10 @@ function Hero({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 font-serif text-6xl md:text-8xl lg:text-[6.5rem] font-medium leading-[0.95] tracking-tight text-foreground"
+          className={cn(
+            "mt-6 font-serif text-6xl md:text-8xl lg:text-[6.5rem] leading-[0.95] tracking-tight text-foreground",
+            dark ? "font-medium" : "font-semibold"
+          )}
         >
           {NAME}
         </motion.h1>
@@ -1221,10 +1239,10 @@ function Hero({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 1.4 }}
-          className="mt-8 max-w-md text-[17px] text-nowrap leading-relaxed text-foreground/80 font-serif"
+          className="mt-8 max-w-md text-[17px] leading-relaxed text-foreground/80 font-serif"
         >
-         Thinking about what <span className="font-bold text-gray-700 text-2xl">crazy</span> idea to pick next from my brain.<br />
-        Always up to building something that turns the world <span className="font-bold text-gray-700 text-2xl">Upside Down</span>
+         Thinking about what <span className="font-bold text-foreground text-2xl">crazy</span> idea to pick next from my brain.<br />
+        Always up to building something that turns the world <span className="font-bold text-foreground text-2xl">Upside Down</span>
         </motion.p>
 
         <motion.p
@@ -1455,7 +1473,7 @@ function SubBranch({
 }
 
 /* ─── Section ─── */
-function SectionBlock({ section, index }: { section: Section; index: number }) {
+function SectionBlock({ section }: { section: Section }) {
   const [open, setOpen] = useState(true);
 
   return (
@@ -1606,8 +1624,8 @@ function Timeline() {
         className="hidden md:block absolute left-1/2 top-0 bottom-32 -translate-x-1/2 w-px bg-foreground/40 origin-top"
       />
 
-      {sections.map((s, i) => (
-        <SectionBlock key={s.num} section={s} index={i} />
+      {sections.map((s) => (
+        <SectionBlock key={s.num} section={s} />
       ))}
 
       {/* Portrait atf bottom */}
