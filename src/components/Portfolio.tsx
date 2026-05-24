@@ -1545,8 +1545,8 @@ function SectionBlock({ section }: { section: Section }) {
           {LEFT_WIDGETS[section.num]}
           {
           section.title === 'My Projects'
-            ? <div className="flex bg-white mt-12 w-full h-screen" />
-            : <div className="flex bg-blue w-full h-12" />
+            ? <div className="flex hidden bg-white mt-12 w-full h-0" />
+            : <div className="flex hidden bg-blue w-full h-0" />
         }
        
         </div>
