@@ -258,7 +258,7 @@ const ChartLegendContent = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "flex items-center justify-center gap-4",
+        "grid items-start gap-2",
         verticalAlign === "top" ? "pb-3" : "pt-3",
         className,
       )}

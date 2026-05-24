@@ -209,6 +209,7 @@ function useThemeMusic(dark: boolean, heroInView: boolean) {
   const ensureMusic = useCallback(() => {
     if (typeof window === "undefined") return null;
 
+    // @ts-ignore
     const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextConstructor) return { rainAudio: rainAudioRef.current, umbrellaAudio: umbrellaAudioRef.current };
 
